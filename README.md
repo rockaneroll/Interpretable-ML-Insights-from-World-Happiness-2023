@@ -16,13 +16,13 @@ These features were found to have the highest predictive power in determining ha
 ## Methodology:
 1. **Preprocessing**: Imputation of missing values, scaling of numeric features, and one-hot encoding of categorical features.
 2. **Model Evaluation**: Models were evaluated using accuracy, precision, recall, and F1-score. Regularization techniques were applied to mitigate overfitting.
-3. **Model Performance**: After regularization, all models achieved over 95% accuracy on the test set, with strong generalization to unseen data.
+3. **Model Performance**: On the 42-country test set, **BoostedRulesClassifier** and **GreedyTreeClassifier** each reached 97.6% accuracy, before and after regularization, while **SkopeRulesClassifier** reached 59.5%. Five-fold cross-validation on the training set gave 97.9% and 95.8% for the two regularized models.
 
 ## Results:
-The models provided interpretable rules and insights that could assist in policy-making and further research in global well-being. **BoostedRulesClassifier** and **GreedyTreeClassifier** initially showed signs of overfitting, but regularization techniques ensured robust generalization.
+The models provided interpretable rules and insights that could assist in policy-making and further research in global well-being. **BoostedRulesClassifier** and **GreedyTreeClassifier** fit the training set perfectly at first; after limiting the number of estimators and the tree depth, test and cross-validation accuracy stayed close to each other. With only 137 countries in the data, these results are indicative rather than conclusive.
 
 ## Dataset:
-The dataset used is the **World Happiness Report 2023**, available on [Kaggle](https://www.kaggle.com/datasets/ajaypalsinghlo/world-happiness-report-2023).
+The dataset used is the **World Happiness Report 2023**, available on [Kaggle](https://www.kaggle.com/datasets/ajaypalsinghlo/world-happiness-report-2023). A copy (`WHR2023.csv`) is included in this repository. The notebook (`AIPI_Assignment_4.ipynb`) reads `WHR2023.csv` from `/content/`, the Google Colab working directory: upload the CSV there, or change the path in the data-loading cell when running locally.
 
 ## References:
 - imodels library: [GitHub Repository](https://github.com/csinva/imodels)
